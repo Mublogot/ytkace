@@ -1486,6 +1486,7 @@ static NSArray *YTKACEFilterDeviceRows(NSArray *sections) {
     }
     if (UIDevice.currentDevice.userInterfaceIdiom != UIUserInterfaceIdiomPhone) {
         [hiddenKeys addObject:YTKACEFullscreenOrientationKey];
+        [hiddenKeys addObject:@"YTKACE.Preference.Player.NotchSafeVideo"];
     }
     if (hiddenKeys.count == 0) return sections;
     NSMutableArray *filtered = [NSMutableArray arrayWithCapacity:sections.count];
@@ -1814,6 +1815,9 @@ static NSDictionary *YTKACEPlayerDefinition(void) {
                                @[@"Off", @"Left", @"Right"],
                                @[@(YTKACEFullscreenOrientationNeither), @(YTKACEFullscreenOrientationLeft),
                                  @(YTKACEFullscreenOrientationRight)], 0),
+            YTKACEToggleDetail(@"Avoid Notch Cutoff",
+                               @"Don't let the notch or Dynamic Island cover wide videos in fullscreen.",
+                               @"YTKACE.Preference.Player.NotchSafeVideo"),
             YTKACEToggleDetail(@"Exit Fullscreen at End",
                                @"Leave fullscreen when a video ends.",
                                @"YTKACE.Preference.Player.ExitFullscreenAtEnd"),
@@ -2018,6 +2022,9 @@ static NSDictionary *YTKACEFeedDefinition(void) {
             YTKACEToggleDetail(@"Remove Community Posts",
                                @"Removes community posts from the feed.",
                                @"YTKACE.Preference.Feed.CommunityPostsHidden"),
+            YTKACEToggleDetail(@"Remove AI Summaries",
+                               @"Hide the AI summary under videos in Home, search and suggestions.",
+                               @"YTKACE.Preference.Feed.AISummariesHidden"),
             YTKACEToggleDetail(@"Remove Live Videos from Home",
                                @"Removes live streams from the Home feed. Subscriptions, search and channels keep them.",
                                @"YTKACE.Preference.Feed.HomeLiveHidden"),
