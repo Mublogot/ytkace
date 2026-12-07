@@ -6,6 +6,7 @@
 #import <objc/message.h>
 #import "../Downloads/DownloadLog.h"
 #import <objc/runtime.h>
+extern "C" NSArray<NSString *> *YTKACEFullscreenBarNames(void);
 #import <math.h>
 
 static const void *YTKACEOverlayHiddenAssociation = &YTKACEOverlayHiddenAssociation;
@@ -424,17 +425,35 @@ static NSArray<NSString *> *YTKACEProductPillTokens(void) {
     return tokens;
 }
 
+// "product" only as the start of a word: labels are localized, and Spanish
+// "reproductor" (the player's gear is "Configuración del reproductor")
+// would otherwise hide it.
 static BOOL YTKACEProductTokenHasBareProduct(NSString *token) {
-    if ([token containsString:@"product"] == NO) return NO;
-    for (NSString *exclusion in @[@"production", @"producer",
-                                  @"productivity"]) {
-        if ([token containsString:exclusion]) return NO;
+    NSUInteger start = 0;
+    while (start < token.length) {
+        const NSRange found = [token rangeOfString:@"product" options:0
+                                             range:NSMakeRange(start, token.length - start)];
+        if (found.location == NSNotFound) return NO;
+        start = NSMaxRange(found);
+        if (found.location > 0 &&
+            [NSCharacterSet.letterCharacterSet characterIsMember:[token characterAtIndex:found.location - 1]]) {
+            continue;
+        }
+        NSString *rest = [token substringFromIndex:found.location];
+        if ([rest hasPrefix:@"production"] || [rest hasPrefix:@"producer"] || [rest hasPrefix:@"productivity"]) continue;
+        return YES;
     }
-    return YES;
+    return NO;
 }
 
 static BOOL YTKACEViewLooksLikeProductPill(UIView *view) {
     if (view == nil) return NO;
+    // YouTube's own player buttons are never product pills.
+    NSString *identifier = view.accessibilityIdentifier;
+    if ([identifier hasPrefix:@"id.player."] || [identifier hasPrefix:@"id.autoplay."] ||
+        [identifier hasPrefix:@"id.mdx."]) {
+        return NO;
+    }
     NSString *token = YTKACEOverlayToken(view);
     return YTKACEOverlayTokenMatches(token, YTKACEProductPillTokens()) ||
         YTKACEProductTokenHasBareProduct(token);
@@ -1496,6 +1515,20 @@ static void YTKACEApplyFullscreenBar(UIView *bar) {
     for (NSUInteger index = 0; index < buttons.count; index++) {
         if ([YTKACEFullscreenID(buttons[index]) isEqualToString:@"id.elements.button"]) last = index;
     }
+    // When the response's bar was read, the shared-id buttons are named in
+    // the order it listed them; that also works when Dislike isn't there.
+    NSMutableArray<NSString *> *elementNames = [NSMutableArray array];
+    for (NSString *name in YTKACEFullscreenBarNames() ?: @[]) {
+        if (![@[@"Like", @"Dislike", @"Save", @"Share"] containsObject:name]) {
+            [elementNames addObject:[name isEqualToString:@"?"] ? @"" : name];
+        }
+    }
+    NSUInteger elementCount = 0;
+    for (id button in buttons) {
+        if ([YTKACEFullscreenID(button) isEqualToString:@"id.elements.button"]) elementCount++;
+    }
+    if (elementNames.count != elementCount) [elementNames removeAllObjects];
+    NSUInteger elementIndex = 0;
     BOOL afterDislike = NO;
     NSUInteger shown = 0;
     NSMutableArray<NSString *> *keys = [NSMutableArray array];
@@ -1509,10 +1542,12 @@ static void YTKACEApplyFullscreenBar(UIView *bar) {
             else if ([identifier isEqualToString:@"id.video.add_to.button"]) key = @"Save";
             else if ([identifier isEqualToString:@"id.video.share.button"]) key = @"Share";
             else if ([identifier isEqualToString:@"id.elements.button"]) {
-                key = afterDislike ? @"Comments" : (index == last ? @"Overflow" : @"Ask");
+                key = elementIndex < elementNames.count ? elementNames[elementIndex]
+                    : (afterDislike ? @"Comments" : (index == last ? @"Overflow" : @"Ask"));
             }
             if (key != nil) objc_setAssociatedObject(button, YTKACEFullscreenNameKey, key, OBJC_ASSOCIATION_COPY_NONATOMIC);
         }
+        if ([identifier isEqualToString:@"id.elements.button"]) elementIndex++;
         [keys addObject:key ?: @""];
         afterDislike = [identifier isEqualToString:@"id.video.dislike.button"];
         BOOL hide = key != nil && YTKACEFeatureEnabled(

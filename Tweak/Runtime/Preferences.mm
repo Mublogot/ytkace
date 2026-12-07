@@ -11,6 +11,7 @@ NSString * const YTKACESponsorBlockKey = @"YTKACE.Preference.SponsorBlock.Enable
 NSString * const YTKACEDownloadKey = @"YTKACE.Preference.Downloads.Enabled";
 NSString * const YTKACEBackgroundPlaybackKey = @"YTKACE.Preference.Playback.BackgroundAudio";
 NSString * const YTKACEPiPKey = @"YTKACE.Preference.Player.PiP";
+NSString * const YTKACEPiPButtonOnlyKey = @"YTKACE.Preference.Player.PiPButtonOnly";
 NSString * const YTKACEFullscreenOrientationKey = @"YTKACE.Preference.Player.FullscreenOrientation";
 NSString * const YTKACESpeedKey = @"YTKACE.Preference.Player.SpeedControls";
 NSString * const YTKACELoopKey = @"YTKACE.Preference.Player.Loop";
@@ -63,6 +64,7 @@ void YTKACERegisterDefaults(void) {
         YTKACEDownloadKey: @NO,
         YTKACEBackgroundPlaybackKey: @YES,
         YTKACEPiPKey: @NO,
+        YTKACEPiPButtonOnlyKey: @NO,
         YTKACESpeedKey: @NO,
         YTKACELoopKey: @NO,
         @"YTKACE.Preference.Player.QualityButton": @NO,
@@ -70,12 +72,15 @@ void YTKACERegisterDefaults(void) {
         @"YTKACE.Preference.Playback.YouThereDisabled": @NO,
         @"YTKACE.Preference.Playback.BlockHeartbeat": @NO,
         @"YTKACE.Preference.Player.AutoFullscreen": @NO,
+        @"YTKACE.Preference.Player.AutoFullscreenDuoOpenOnly": @NO,
         YTKACEFullscreenOrientationKey: @(YTKACEFullscreenOrientationNeither),
         @"YTKACE.Preference.Player.ExitFullscreenAtEnd": @NO,
         @"YTKACE.Preference.Player.NotchSafeVideo": @NO,
+        @"YTKACE.Preference.Player.AmbientDisabled": @NO,
         @"YTKACE.Preference.Feed.AISummariesHidden": @NO,
         @"YTKACE.Preference.Gestures.SwipeToSeek": @NO,
         @"YTKACE.Preference.Gestures.SwipeSeekRange": @90,
+        @"YTKACE.Preference.Gestures.SwipeSeekWholeLimit": @0,
         @"YTKACE.Preference.Playback.CustomDoubleTap": @NO,
         @"YTKACE.Preference.Playback.TapToSeek": @NO,
         @"YTKACE.Preference.Sharing.NativeSheet": @NO,
@@ -92,6 +97,8 @@ void YTKACERegisterDefaults(void) {
         @"YTKACE.Preference.Shorts.CommentsHidden": @NO,
         @"YTKACE.Preference.Shorts.LikeHidden": @NO,
         @"YTKACE.Preference.Shorts.SoundHidden": @NO,
+        @"YTKACE.Preference.Shorts.AskHidden": @NO,
+        @"YTKACE.Preference.Shorts.LensHidden": @NO,
         @"YTKACE.Preference.Shorts.LiveHidden": @NO,
         @"YTKACE.Preference.Shorts.PostsHidden": @NO,
         @"YTKACE.Preference.Shorts.DownloadPosition": @0,
@@ -107,11 +114,13 @@ void YTKACERegisterDefaults(void) {
         @"YTKACE.Preference.Fullscreen.AskHidden": @NO,
         @"YTKACE.Preference.Fullscreen.OverflowHidden": @NO,
         @"YTKACE.Preference.Feed.CommunityPostsHidden": @NO,
+        @"YTKACE.Preference.Feed.ChannelPostsKept": @NO,
         @"YTKACE.Preference.Feed.HorizontalShelvesHidden": @NO,
         @"YTKACE.Preference.Feed.MixesHidden": @NO,
         @"YTKACE.Preference.Feed.HomeLiveHidden": @NO,
         @"YTKACE.Preference.Feed.PlayablesHidden": @NO,
         @"YTKACE.Preference.Navigation.MessagesHidden": @NO,
+        @"YTKACE.Preference.Navigation.HoldSearchOpenLink": @NO,
         @"YTKACE.Preference.ActionBar.LikeHidden": @NO,
         @"YTKACE.Preference.ActionBar.DislikeHidden": @NO,
         @"YTKACE.Preference.ActionBar.ReturnDislike": @NO,
