@@ -36,11 +36,15 @@ YTKACE_FILES = \
 	Tweak/Features/Downloads/DownloadSponsor.mm \
 	Tweak/Features/Downloads/DownloadHooks.mm \
 	Tweak/Features/Downloads/PlaylistDownloader.mm \
+	Tweak/Features/Downloads/DownloadPlaylists.mm \
 	Tweak/Features/Downloads/YTKACEDownloadPlayerController.mm \
 	Tweak/Features/Downloads/YTKACEAudioPlayerController.mm \
 	Tweak/Features/Downloads/GlobalDownloadMiniPlayer.mm \
 	Tweak/Features/Appearance/OLEDHooks.mm \
+	Tweak/Features/Appearance/LowContrast.mm \
 	Tweak/Features/Appearance/StartupHooks.mm \
+	Tweak/Features/Appearance/FontHooks.mm \
+	Tweak/Features/Interface/CommentGIFs.mm \
 	Tweak/Features/Appearance/PremiumLogoHooks.mm \
 	Tweak/Features/Queue/QueueHooks.mm \
 	Tweak/Features/Playback/BackgroundPlaybackHooks.mm \
@@ -66,6 +70,8 @@ YTKACE_FILES = \
 	Tweak/Features/Streaming/StreamingHooks.mm \
 	Tweak/Features/Streaming/TVClient.mm \
 	Tweak/Features/Streaming/HLSPlayback.mm \
+	Tweak/Features/Streaming/TVPlayback.mm \
+	Tweak/Features/Streaming/CastDiscovery.mm \
 	Tweak/Features/Interface/HomeTabs.mm \
 	Tweak/UI/ExtraDim.mm \
 	Tweak/Features/Playback/RemoteSkip.mm \
@@ -78,6 +84,7 @@ YTKACE_FILES = \
 	Tweak/Features/Compatibility/SideloadCompatibility.mm \
 	Tweak/Features/Compatibility/CastCompatibility.mm \
 	Tweak/Features/Onboarding/FirstLaunch.mm \
+	Tweak/Features/Onboarding/UpdateCheck.mm \
 	Tweak/Features/Navigation/TabBarHooks.mm \
 	Tweak/Features/Navigation/DuoTabBar.mm \
 	Vendor/DuoKit/DuoKit.m \
@@ -113,9 +120,11 @@ YTKACE_FILES = \
 	Tweak/Settings/YTKACESettingsPages.mm \
 	Tweak/Settings/YTKACESettingsSearch.mm \
 	Tweak/Settings/YTKACETabEditorController.mm \
+	Tweak/Settings/YTKACEAppIconController.mm \
 	Tweak/Settings/YTKACEActionBarLayoutView.mm \
 	Tweak/Settings/YTKACEButtonLayoutView.mm \
-	Tweak/Settings/YTKACEDownloadsController.mm
+	Tweak/Settings/YTKACEDownloadsController.mm \
+	Tweak/Settings/YTKACEDownloadPlaylistController.mm
 
 YTKACE_CFLAGS = -fobjc-arc -Wall -Wextra -Werror=return-type
 YTKACE_CFLAGS += -DYTKACE_COMBINED_SABR=1
@@ -124,7 +133,7 @@ YTKACE_CFLAGS += -Wno-module-import-in-extern-c
 YTKACE_CFLAGS += -I$(THEOS_PROJECT_DIR)/Vendor/FFmpeg/include
 YTKACE_CFLAGS += -I$(THEOS_PROJECT_DIR)/Vendor/DuoKit
 YTKACE_CCFLAGS = -std=c++17
-YTKACE_FRAMEWORKS = Foundation UIKit JavaScriptCore AVFoundation AVKit AudioToolbox Photos QuartzCore MediaPlayer Security SystemConfiguration UniformTypeIdentifiers VideoToolbox CoreMedia
+YTKACE_FRAMEWORKS = Foundation UIKit CoreText JavaScriptCore AVFoundation AVKit AudioToolbox Photos QuartzCore MediaPlayer Security SystemConfiguration UniformTypeIdentifiers VideoToolbox CoreMedia
 YTKACE_LIBRARIES = z icucore
 YTKACE_LDFLAGS = -Wl,-install_name,@rpath/YTKACE.dylib
 YTKACE_LDFLAGS += $(THEOS_PROJECT_DIR)/Vendor/FFmpeg/lib/libavformat.a
